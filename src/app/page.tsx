@@ -1281,10 +1281,10 @@ export default function Page() {
             <nav className="footer-nav">
               <h4>Services</h4>
               <ul>
-                <li><a href="#services">Branding & Identity</a></li>
-                <li><a href="#services">Website Design</a></li>
-                <li><a href="#services">Digital Marketing</a></li>
-                <li><a href="#services">Performance Marketing</a></li>
+                <li><a href="/services/branding-identity-design">Branding & Identity</a></li>
+                <li><a href="/services/website-design-development">Website Design</a></li>
+                <li><a href="/services/digital-marketing">Digital Marketing</a></li>
+                <li><a href="/services/performance-marketing">Performance Marketing</a></li>
               </ul>
             </nav>
             <nav className="footer-nav">

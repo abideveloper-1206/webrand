@@ -8,7 +8,7 @@ import heroImg2 from "@/assets/Hero-sec-images/image-2.jpeg";
 import heroImg3 from "@/assets/Hero-sec-images/image-3.jpeg";
 import heroImg4 from "@/assets/Hero-sec-images/image-4.jpeg";
 import heroImg5 from "@/assets/Hero-sec-images/image-5.jpeg";
-// import heroImg6 from "@/assets/Hero-sec-images/image-6.jpeg";
+import heroImg6 from "@/assets/Hero-sec-images/image-6.jpeg";
 
 const waveIcons = [
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" /></svg>,
@@ -709,91 +709,110 @@ export default function Page() {
       document.getElementById("hero-img-4"),
       document.getElementById("hero-img-5"),
       document.getElementById("hero-img-6"),
+      document.getElementById("hero-img-7"),
+      document.getElementById("hero-img-8"),
     ];
 
     const siteHeaderEl = document.querySelector(".site-header") as HTMLElement;
 
     function runHeroImageAnimation() {
       if (!heroStickyTrack) return;
+      
+      // Disable animation on mobile
+      if (window.innerWidth < 768) {
+        imgCards.forEach(img => { if (img) img.style.display = "none"; });
+        if (siteHeaderEl) {
+          siteHeaderEl.style.transform = "translateY(0)";
+          siteHeaderEl.style.opacity = "1";
+        }
+        return;
+      } else {
+        imgCards.forEach(img => { if (img) img.style.display = "block"; });
+      }
+
       const rect = heroStickyTrack.getBoundingClientRect();
       const totalScrollable = rect.height - window.innerHeight;
       if (totalScrollable <= 0) return;
 
-      // Progress p between 0 and 1
       const rawP = -rect.top / totalScrollable;
       const p = Math.min(1, Math.max(0, rawP));
 
-      // Header smoothly moves upwards as scroll starts (p between 0.0 and 0.25)
+      // Header smoothly moves upwards
       if (siteHeaderEl) {
-        const headerP = Math.min(1, p / 0.25);
+        const headerP = Math.min(1, p / 0.15);
         siteHeaderEl.style.transform = `translateY(-${headerP * 120}%)`;
-        siteHeaderEl.style.opacity = (1 - headerP * 0.8).toString();
+        siteHeaderEl.style.opacity = (1 - headerP).toString();
       }
 
-      // Image 1 (Left Top initial)
+      // Set 1 (Starts in view, moves up)
       if (imgCards[0]) {
-        // Starts visible at left 10%, top 18%, tilt -12deg
-        const x = 8 - p * 15; // moves further left
-        const y = 18 - p * 10;
-        const rot = -12 + p * 8;
-        const opacity = 1 - Math.max(0, (p - 0.85) * 6.6); // smooth fade at end
-        imgCards[0].style.transform = `translate3d(${x}vw, ${y}vh, 0) rotate(${rot}deg) scale(${1 + p * 0.15})`;
+        const p1 = Math.min(1, Math.max(0, p / 0.35));
+        const y = 18 - p1 * 100; 
+        const opacity = 1 - Math.max(0, (p1 - 0.8) * 5);
+        imgCards[0].style.transform = `translate3d(8vw, ${y}vh, 0) rotate(-12deg) scale(1)`;
         imgCards[0].style.opacity = opacity.toString();
       }
-
-      // Image 2 (Right Mid initial)
       if (imgCards[1]) {
-        // Starts visible at right 12%, top 28%, tilt 14deg
-        const x = 72 + p * 12; // moves further right
-        const y = 28 - p * 12;
-        const rot = 14 - p * 10;
-        const opacity = 1 - Math.max(0, (p - 0.85) * 6.6);
-        imgCards[1].style.transform = `translate3d(${x}vw, ${y}vh, 0) rotate(${rot}deg) scale(${1 + p * 0.15})`;
+        const p1 = Math.min(1, Math.max(0, p / 0.35));
+        const y = 28 - p1 * 100;
+        const opacity = 1 - Math.max(0, (p1 - 0.8) * 5);
+        imgCards[1].style.transform = `translate3d(72vw, ${y}vh, 0) rotate(14deg) scale(1)`;
         imgCards[1].style.opacity = opacity.toString();
       }
 
-      // Image 3 (Progressively appears from top left on scroll: p >= 0.15)
-      if (imgCards[2]) {
-        const p3 = Math.min(1, Math.max(0, (p - 0.12) / 0.5));
-        const x = 14 + p3 * 6;
-        const y = -30 + p3 * 75; // drops into view
-        const rot = -6 + p3 * 12;
-        const opacity = Math.min(1, p3 * 2.5) * (1 - Math.max(0, (p - 0.85) * 6.6));
-        imgCards[2].style.transform = `translate3d(${x}vw, ${y}vh, 0) rotate(${rot}deg) scale(${0.85 + p3 * 0.25})`;
-        imgCards[2].style.opacity = opacity.toString();
+      // Center Blur 1
+      if (imgCards[6]) {
+        const pC1 = Math.min(1, Math.max(0, (p - 0.15) / 0.35));
+        const y = 60 - pC1 * 70; 
+        const opacity = pC1 > 0 ? (1 - Math.max(0, (pC1 - 0.8) * 5)) * Math.min(1, pC1 * 3) : 0;
+        imgCards[6].style.transform = `translate3d(40vw, ${y}vh, 0) rotate(-5deg) scale(1.2)`;
+        imgCards[6].style.opacity = (opacity * 0.6).toString();
+        imgCards[6].style.filter = "blur(20px)";
       }
 
-      // Image 4 (Progressively appears from top right on scroll: p >= 0.25)
+      // Set 2 (Moves from bottom to top)
+      if (imgCards[2]) {
+        const p2 = Math.min(1, Math.max(0, (p - 0.25) / 0.4));
+        const y = 100 - p2 * 150; 
+        const rot = -6 + p2 * 4;
+        const opacity = p2 > 0 ? (1 - Math.max(0, (p2 - 0.8) * 5)) * Math.min(1, p2 * 3) : 0;
+        imgCards[2].style.transform = `translate3d(12vw, ${y}vh, 0) rotate(${rot}deg) scale(1)`;
+        imgCards[2].style.opacity = opacity.toString();
+      }
       if (imgCards[3]) {
-        const p4 = Math.min(1, Math.max(0, (p - 0.22) / 0.5));
-        const x = 66 - p4 * 4;
-        const y = -25 + p4 * 70;
-        const rot = 8 - p4 * 16;
-        const opacity = Math.min(1, p4 * 2.5) * (1 - Math.max(0, (p - 0.85) * 6.6));
-        imgCards[3].style.transform = `translate3d(${x}vw, ${y}vh, 0) rotate(${rot}deg) scale(${0.85 + p4 * 0.25})`;
+        const p2 = Math.min(1, Math.max(0, (p - 0.25) / 0.4));
+        const y = 110 - p2 * 160; 
+        const rot = 8 - p2 * 6;
+        const opacity = p2 > 0 ? (1 - Math.max(0, (p2 - 0.8) * 5)) * Math.min(1, p2 * 3) : 0;
+        imgCards[3].style.transform = `translate3d(70vw, ${y}vh, 0) rotate(${rot}deg) scale(1)`;
         imgCards[3].style.opacity = opacity.toString();
       }
 
-      // Image 5 (Center Blurred Image: appears around middle p >= 0.4)
-      if (imgCards[4]) {
-        const p5 = Math.min(1, Math.max(0, (p - 0.35) / 0.45));
-        const x = 40 + (1 - p5) * 10;
-        const y = 35 + Math.sin(p * Math.PI) * 10;
-        const rot = -4 + p5 * 8;
-        const scale = 0.9 + p5 * 0.3;
-        const opacity = Math.min(0.85, p5 * 2) * (1 - Math.max(0, (p - 0.85) * 6.6));
-        imgCards[4].style.transform = `translate3d(${x}vw, ${y}vh, 0) rotate(${rot}deg) scale(${scale})`;
-        imgCards[4].style.opacity = opacity.toString();
+      // Center Blur 2
+      if (imgCards[7]) {
+        const pC2 = Math.min(1, Math.max(0, (p - 0.45) / 0.35));
+        const y = 70 - pC2 * 80; 
+        const opacity = pC2 > 0 ? (1 - Math.max(0, (pC2 - 0.8) * 5)) * Math.min(1, pC2 * 3) : 0;
+        imgCards[7].style.transform = `translate3d(45vw, ${y}vh, 0) rotate(8deg) scale(1.3)`;
+        imgCards[7].style.opacity = (opacity * 0.6).toString();
+        imgCards[7].style.filter = "blur(20px)";
       }
 
-      // Image 6 (Bottom floating image: p >= 0.5)
+      // Set 3 (Moves from bottom to top)
+      if (imgCards[4]) {
+        const p3 = Math.min(1, Math.max(0, (p - 0.55) / 0.4));
+        const y = 100 - p3 * 150; 
+        const rot = -10 + p3 * 8;
+        const opacity = p3 > 0 ? (1 - Math.max(0, (p3 - 0.8) * 5)) * Math.min(1, p3 * 3) : 0;
+        imgCards[4].style.transform = `translate3d(15vw, ${y}vh, 0) rotate(${rot}deg) scale(1)`;
+        imgCards[4].style.opacity = opacity.toString();
+      }
       if (imgCards[5]) {
-        const p6 = Math.min(1, Math.max(0, (p - 0.45) / 0.45));
-        const x = 28 - p6 * 8;
-        const y = 110 - p6 * 65; // rises from bottom
-        const rot = 10 - p6 * 14;
-        const opacity = Math.min(1, p6 * 2.5) * (1 - Math.max(0, (p - 0.85) * 6.6));
-        imgCards[5].style.transform = `translate3d(${x}vw, ${y}vh, 0) rotate(${rot}deg) scale(${0.9 + p6 * 0.2})`;
+        const p3 = Math.min(1, Math.max(0, (p - 0.55) / 0.4));
+        const y = 105 - p3 * 140; 
+        const rot = 12 - p3 * 5;
+        const opacity = p3 > 0 ? (1 - Math.max(0, (p3 - 0.8) * 5)) * Math.min(1, p3 * 3) : 0;
+        imgCards[5].style.transform = `translate3d(68vw, ${y}vh, 0) rotate(${rot}deg) scale(1)`;
         imgCards[5].style.opacity = opacity.toString();
       }
     }
@@ -861,26 +880,37 @@ export default function Page() {
               </div>
             </header>
 
-            {/* FLOATING & ANIMATING 6 IMAGES */}
+            {/* FLOATING & ANIMATING IMAGES (3 SETS + 2 BLURRED) */}
             <div className="hero-floating-images">
+              {/* Set 1 */}
               <div className="hero-img-card" id="hero-img-1">
                 <img src={heroImg1.src} alt="Hero portrait 1" />
               </div>
               <div className="hero-img-card" id="hero-img-2">
                 <img src={heroImg2.src} alt="Hero portrait 2" />
               </div>
+              {/* Set 2 */}
               <div className="hero-img-card" id="hero-img-3">
                 <img src={heroImg3.src} alt="Hero portrait 3" />
               </div>
               <div className="hero-img-card" id="hero-img-4">
                 <img src={heroImg4.src} alt="Hero portrait 4" />
               </div>
-              <div className="hero-img-card blur-center" id="hero-img-5">
-                <img src={heroImg5.src} alt="Hero portrait center blurred" />
+              {/* Set 3 */}
+              <div className="hero-img-card" id="hero-img-5">
+                <img src={heroImg5.src} alt="Hero portrait 5" />
               </div>
-              {/* <div className="hero-img-card" id="hero-img-6">
+              <div className="hero-img-card" id="hero-img-6">
                 <img src={heroImg6.src} alt="Hero portrait 6" />
-              </div> */}
+              </div>
+              
+              {/* Center Blurs */}
+              <div className="hero-img-card blur-center" id="hero-img-7">
+                <img src={heroImg2.src} alt="Center Blur 1" />
+              </div>
+              <div className="hero-img-card blur-center" id="hero-img-8">
+                <img src={heroImg4.src} alt="Center Blur 2" />
+              </div>
             </div>
 
             {/* HERO CENTER CONTENT */}

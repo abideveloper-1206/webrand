@@ -983,14 +983,14 @@ export default function Page() {
 
             <div className="services-list">
               {[
-                { img: "/services/branding_h.png", accent: "#4338ca", tint: "#eef0ff", title: "Branding & Identity Design", desc: "Create a memorable brand with professional logo design, brand identity, packaging design, brand guidelines, and visual communication that reflects your business values." },
-                { img: "/services/webdev_h.png", accent: "#2563c9", tint: "#e8f0ff", title: "Website Design & Development", desc: "Responsive, SEO-friendly business websites, corporate websites, landing pages, portfolio websites, and custom web solutions designed to convert visitors into customers." },
-                { img: "/services/uiux_h.png", accent: "#0b6e97", tint: "#e2f4f7", title: "UI/UX Design", desc: "Modern user experiences designed for websites, mobile applications, dashboards, SaaS products, and digital platforms that improve engagement and usability." },
-                { img: "/services/mobileapp_h.png", accent: "#7c3aed", tint: "#f3edff", title: "Mobile App Development", desc: "Custom Android and iOS applications built with scalable technologies, delivering seamless performance and intuitive user experiences." },
-                { img: "/services/digitalmarketing_h.png", accent: "#d97706", tint: "#fff4e2", title: "Digital Marketing", desc: "Comprehensive digital marketing strategies including Meta Ads, Google Ads, lead generation campaigns, content marketing, and online growth solutions for businesses in Coimbatore." },
-                { img: "/services/socialmedia_h.png", accent: "#db2777", tint: "#ffe9f2", title: "Social Media Marketing", desc: "Creative social media management, content creation, campaign planning, and performance optimization that help businesses connect with their audience." },
-                { img: "/services/video_h.png", accent: "#111827", tint: "#eef0f2", title: "Video Production & Creative Content", desc: "Professional reels, commercial advertisements, corporate videos, product videos, motion graphics, and promotional content that captures attention." },
-                { img: "/services/performance_h.png", accent: "#059669", tint: "#e3f9ef", title: "Performance Marketing", desc: "ROI-focused paid advertising campaigns designed to increase website traffic, generate qualified leads, and improve conversions." },
+                { slug: "branding-identity-design", img: "/services/branding_h.png", accent: "#4338ca", tint: "#eef0ff", title: "Branding & Identity Design", desc: "Create a memorable brand with professional logo design, brand identity, packaging design, brand guidelines, and visual communication that reflects your business values." },
+                { slug: "website-design-development", img: "/services/webdev_h.png", accent: "#2563c9", tint: "#e8f0ff", title: "Website Design & Development", desc: "Responsive, SEO-friendly business websites, corporate websites, landing pages, portfolio websites, and custom web solutions designed to convert visitors into customers." },
+                { slug: "ui-ux-design", img: "/services/uiux_h.png", accent: "#0b6e97", tint: "#e2f4f7", title: "UI/UX Design", desc: "Modern user experiences designed for websites, mobile applications, dashboards, SaaS products, and digital platforms that improve engagement and usability." },
+                { slug: "mobile-app-development", img: "/services/mobileapp_h.png", accent: "#7c3aed", tint: "#f3edff", title: "Mobile App Development", desc: "Custom Android and iOS applications built with scalable technologies, delivering seamless performance and intuitive user experiences." },
+                { slug: "digital-marketing", img: "/services/digitalmarketing_h.png", accent: "#d97706", tint: "#fff4e2", title: "Digital Marketing", desc: "Comprehensive digital marketing strategies including Meta Ads, Google Ads, lead generation campaigns, content marketing, and online growth solutions for businesses in Coimbatore." },
+                { slug: "social-media-marketing", img: "/services/socialmedia_h.png", accent: "#db2777", tint: "#ffe9f2", title: "Social Media Marketing", desc: "Creative social media management, content creation, campaign planning, and performance optimization that help businesses connect with their audience." },
+                { slug: "video-production", img: "/services/video_h.png", accent: "#111827", tint: "#eef0f2", title: "Video Production & Creative Content", desc: "Professional reels, commercial advertisements, corporate videos, product videos, motion graphics, and promotional content that captures attention." },
+                { slug: "performance-marketing", img: "/services/performance_h.png", accent: "#059669", tint: "#e3f9ef", title: "Performance Marketing", desc: "ROI-focused paid advertising campaigns designed to increase website traffic, generate qualified leads, and improve conversions." },
               ].map((srv, i) => (
                 <article
                   key={i}
@@ -1004,7 +1004,7 @@ export default function Page() {
                     <span className="service-row-index">{String(i + 1).padStart(2, "0")}</span>
                     <h3>{srv.title}</h3>
                     <p>{srv.desc}</p>
-                    <a href="/contact-us" className="service-row-cta" aria-label={`Explore ${srv.title}`}>
+                    <a href={`/services/${srv.slug}`} className="service-row-cta" aria-label={`Explore ${srv.title}`}>
                       <span>Explore</span>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                     </a>

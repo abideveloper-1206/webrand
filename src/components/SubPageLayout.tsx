@@ -176,7 +176,11 @@ export default function SubPageLayout({
             <ul>
               <li><a href="/services/branding-identity-design">Branding & Identity</a></li>
               <li><a href="/services/website-design-development">Website Design</a></li>
+              <li><a href="/services/ui-ux-design">UI/UX Design</a></li>
+              <li><a href="/services/mobile-app-development">Mobile App Dev</a></li>
               <li><a href="/services/digital-marketing">Digital Marketing</a></li>
+              <li><a href="/services/social-media-marketing">Social Media</a></li>
+              <li><a href="/services/video-production">Video Production</a></li>
               <li><a href="/services/performance-marketing">Performance Marketing</a></li>
             </ul>
           </nav>
@@ -186,7 +190,7 @@ export default function SubPageLayout({
               <li><a href="/about-us">About Us</a></li>
               <li><a href="/services">Services</a></li>
               <li><a href="/portfolio">Portfolio</a></li>
-              <li><a href="/#testimonials">Testimonials</a></li>
+              <li><a href="/contact-us">Contact Us</a></li>
             </ul>
           </nav>
           <div className="footer-newsletter">

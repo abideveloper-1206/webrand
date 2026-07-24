@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Lenis from "lenis";
+import AnimatedStats from "@/components/AnimatedStats";
 
 export default function PortfolioPage() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -74,17 +75,6 @@ export default function PortfolioPage() {
     };
   }, []);
 
-  const handleCardMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const card = e.currentTarget;
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const circle = card.querySelector(".card-explore-circle") as HTMLElement;
-    if (circle) {
-      circle.style.left = `${x}px`;
-      circle.style.top = `${y}px`;
-    }
-  };
 
   const projects = [
     {
@@ -290,17 +280,8 @@ export default function PortfolioPage() {
               href="/contact-us"
               key={project.id}
               className="floating-project-card"
-              onMouseMove={handleCardMouseMove}
               style={{ "--stack-idx": idx } as React.CSSProperties}
             >
-              {/* CIRCULAR EXPLORE HOVER BADGE (FOLLOWS MOUSE OVER ENTIRE CARD) */}
-              <div className="card-explore-circle">
-                <span>Explore</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </div>
 
               <div className="p-card-media">
                 <img src={project.img} alt={project.title} />
@@ -314,14 +295,23 @@ export default function PortfolioPage() {
                 </div>
                 <h3>{project.title}</h3>
                 <p>{project.desc}</p>
+                <div className="card-text-cta">
+                  <span>Explore Project</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </div>
               </div>
             </a>
           ))}
         </div>
       </section>
 
+      <AnimatedStats />
+
       {/* INNOVATIVE CONTACT CALLOUT */}
-      <section className="innovative-contact about-contact-callout">
+      {/* <section className="innovative-contact about-contact-callout">
         <div className="innovative-contact-box" id="innovative-contact-box">
           <div className="inc-left">
             <div className="inc-icon">
@@ -344,7 +334,7 @@ export default function PortfolioPage() {
             </a>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* FOOTER */}
       <footer className="about-footer">

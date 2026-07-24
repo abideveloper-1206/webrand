@@ -32,17 +32,6 @@ export default function ServicesPage() {
     return () => observer.disconnect();
   }, []);
 
-  const handleCardMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const card = e.currentTarget;
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const circle = card.querySelector(".card-explore-circle") as HTMLElement;
-    if (circle) {
-      circle.style.left = `${x}px`;
-      circle.style.top = `${y}px`;
-    }
-  };
 
   const heroContent = (
     <>
@@ -108,17 +97,8 @@ export default function ServicesPage() {
               href={`/services/${srv.slug}`}
               key={srv.id}
               className="floating-project-card"
-              onMouseMove={handleCardMouseMove}
               style={{ "--stack-idx": idx } as React.CSSProperties}
             >
-              {/* CIRCULAR EXPLORE HOVER BADGE (FOLLOWS MOUSE OVER ENTIRE CARD) */}
-              <div className="card-explore-circle">
-                <span>Explore</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </div>
 
               <div className="p-card-media">
                 <img src={srv.image} alt={srv.title} />
@@ -137,6 +117,13 @@ export default function ServicesPage() {
                       </li>
                     ))}
                   </ul>
+                </div>
+                <div className="card-text-cta">
+                  <span>Explore Service</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
                 </div>
               </div>
             </a>

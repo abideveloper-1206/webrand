@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import Lenis from "lenis";
+import Footer from "@/components/Footer";
 
 function AnimatedSelect({ name, options, placeholder, required }: any) {
   const [isOpen, setIsOpen] = useState(false);
@@ -148,6 +149,7 @@ export default function ContactUs() {
           </div>
         </div>
       </section>
+      <Footer />
     </main>
   );
 }

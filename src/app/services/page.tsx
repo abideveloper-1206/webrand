@@ -35,7 +35,7 @@ export default function ServicesPage() {
 
   const heroContent = (
     <>
-      <h1 className="hero-main-title hover-title-wave" aria-label="Elevate Your Brand.">
+      <h1 className="hero-main-title hover-title-wave services-hero-title" aria-label="Elevate Your Brand.">
         <span className="hover-word">
           {"Elevate Your".split("").map((char, i) => (
             <span key={i} className="hover-char" style={{ "--char-i": i } as React.CSSProperties}>{char}</span>
@@ -73,11 +73,10 @@ export default function ServicesPage() {
           {/* We duplicate the services list twice for the infinite loop effect */}
           {[...services, ...services].map((srv, idx) => (
             <div className="marquee-item" key={idx}>
-              <div className="marquee-img-wrap">
-                <img src={srv.image} alt={srv.title} loading="lazy" />
-              </div>
+              <svg className="marquee-spark" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+              </svg>
               <span className="marquee-text">{srv.title}</span>
-              <span className="marquee-dot"></span>
             </div>
           ))}
         </div>
@@ -204,11 +203,11 @@ export default function ServicesPage() {
         }
         .services-marquee::before {
           left: 0;
-          background: linear-gradient(to right, #f1f5f9, transparent);
+          // background: linear-gradient(to right, #f1f5f9, transparent);
         }
         .services-marquee::after {
           right: 0;
-          background: linear-gradient(to left, #f1f5f9, transparent);
+          // background: linear-gradient(to left, #f1f5f9, transparent);
         }
 
         .marquee-track {
@@ -229,37 +228,24 @@ export default function ServicesPage() {
           gap: 1.5rem;
         }
 
-        .marquee-img-wrap {
-          width: 55px;
-          height: 55px;
-          border-radius: 50%;
-          overflow: hidden;
+        .marquee-spark {
+          color:gray; /* Claude Logo Orange */
           flex-shrink: 0;
-          box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-          border: 2px solid #fff;
+          display: block;
+          transform-origin: center;
+          animation: spinSpark 6s linear infinite;
         }
-
-        .marquee-img-wrap img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
+        @keyframes spinSpark {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
         }
 
         .marquee-text {
-          font-size: 1.6rem;
-          font-weight: 800;
-          color:gray;
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: gray;
           text-transform: uppercase;
-          letter-spacing: 0.05em;
-        }
-
-        .marquee-dot {
-          display: none;
-          width: 10px;
-          height: 10px;
-          border-radius: 50%;
-          background: var(--brand);
-          margin-left: 2rem;
+          letter-spacing: 0.02em;
         }
 
         @keyframes marqueeScroll {

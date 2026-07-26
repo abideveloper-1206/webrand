@@ -3,6 +3,9 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import AnimatedStats from "@/components/AnimatedStats";
+import WorkflowProcess from "@/components/WorkflowProcess";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";import { services } from "@/data/services";
 
 import heroImg1 from "@/assets/Hero-sec-images/image-1.jpeg";
 import heroImg2 from "@/assets/Hero-sec-images/image-2.jpeg";
@@ -862,24 +865,7 @@ export default function Page() {
             <div className="hero-plate-overlay"></div>
 
             {/* HEADER */}
-            <header className="site-header">
-              <div className="hdr-col hdr-left">
-                <div className="brand-mark">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-                    <circle cx="12" cy="12" r="9" /><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4" /><path d="M19.2 5.6a9 9 0 0 1 0 12.8" />
-                  </svg>
-                  <span>We Brand</span>
-                </div>
-              </div>
-
-              <div className="hdr-col hdr-right">
-                <a href="/contact-us" className="book-link">Let's Talk</a>
-                <button className="burger" id="burger" aria-label="Open menu">
-                  <span></span>
-                  <span></span>
-                </button>
-              </div>
-            </header>
+            <Header />
 
             {/* FLOATING & ANIMATING IMAGES (3 SETS + 2 BLURRED) */}
             <div className="hero-floating-images">
@@ -959,6 +945,23 @@ export default function Page() {
             </div>
           </section>
         </div>
+
+        {/* INFINITE ANIMATED SERVICES TICKER */}
+        <section className="services-marquee">
+          <div className="marquee-track">
+            {[...services, ...services].map((srv, idx) => (
+              <div className="marquee-item" key={idx}>
+                <svg className="marquee-spark" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+                </svg>
+                <span className="marquee-text">{srv.title}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ANIMATED STATS (FULL WIDTH BG) */}
+        <AnimatedStats />
 
         {/* ABOUT (TRUST) */}
         <section className="trust" id="about">
@@ -1155,18 +1158,21 @@ export default function Page() {
           <h2 id="stats-title"></h2>
           <dl className="stats-grid">
             {[
-              { val: "Transparent", lbl: "Communication throughout" },
-              { val: "Fast", lbl: "Turnaround time" },
-              { val: "Modern", lbl: "Technology standards" },
-              { val: "SEO", lbl: "Focused development" },
-              { val: "Data", lbl: "Driven campaigns" },
-              { val: "Local", lbl: "Market expertise" },
-              { val: "Long-Term", lbl: "Growth strategies" },
-              { val: "100%", lbl: "Client satisfaction" }
+              { val: "Transparent", lbl: "Communication throughout", icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> },
+              { val: "Fast", lbl: "Turnaround time", icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg> },
+              { val: "Modern", lbl: "Technology standards", icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> },
+              { val: "SEO", lbl: "Focused development", icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg> },
+              { val: "Data", lbl: "Driven campaigns", icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> },
+              { val: "Local", lbl: "Market expertise", icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> },
+              { val: "Long-Term", lbl: "Growth strategies", icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg> },
+              { val: "100%", lbl: "Client satisfaction", icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg> }
             ].map((stat, i) => (
               <div key={i} className="stat-cell iv" data-delay={i * 60}>
                 <dt className="sr-only">{stat.lbl}</dt>
-                <dd className="val">{stat.val}</dd>
+                <dd className="val" style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+                  <span style={{ color: "#fff", display: "inline-flex" }}>{stat.icon}</span>
+                  {stat.val}
+                </dd>
                 <dd className="label">{stat.lbl}</dd>
               </div>
             ))}
@@ -1208,7 +1214,11 @@ export default function Page() {
           </ul>
         </section>
         {/* FAQ SECTION */}
-        <section className="faq-section" id="faq">
+      
+        <WorkflowProcess />
+       
+
+  <section className="faq-section" id="faq">
           <div className="eyebrow dark"><span className="dot"></span>Got Questions?</div>
           <h2 className="faq-title">Frequently Asked Questions</h2>
           <div className="faq-accordion">
@@ -1250,9 +1260,6 @@ export default function Page() {
             </div>
           </div>
         </section>
-
-        <AnimatedStats />
-
         {/* PRE-FOOTER CONTACT */}
         <section className="pre-footer-contact">
           <div className="pre-footer-inner iv" id="pre-footer-box">
@@ -1267,64 +1274,7 @@ export default function Page() {
         </section>
 
         {/* FOOTER */}
-        <footer>
-          <div className="footer-cols">
-            <div className="footer-brand">
-              <div className="brand-mark">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="9" /><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4" /><path d="M19.2 5.6a9 9 0 0 1 0 12.8" /></svg>
-                <span>We Brand</span>
-              </div>
-              <p>Creative branding and digital marketing agency based in Coimbatore, helping brands build a strong digital presence.</p>
-              <address>
-                <a href="mailto:hello@webrandmedia.com">hello@webrandmedia.com</a>
-                <a href="tel:+919876543210">+91 98765 43210</a>
-                <span className="muted">Coimbatore, Tamil Nadu</span>
-              </address>
-            </div>
-            <nav className="footer-nav">
-              <h4>Services</h4>
-              <ul>
-                <li><a href="/services/branding-identity-design">Branding & Identity</a></li>
-                <li><a href="/services/website-design-development">Website Design</a></li>
-                <li><a href="/services/ui-ux-design">UI/UX Design</a></li>
-                <li><a href="/services/mobile-app-development">Mobile App Dev</a></li>
-                <li><a href="/services/digital-marketing">Digital Marketing</a></li>
-                <li><a href="/services/social-media-marketing">Social Media</a></li>
-                <li><a href="/services/video-production">Video Production</a></li>
-                <li><a href="/services/performance-marketing">Performance Marketing</a></li>
-              </ul>
-            </nav>
-            <nav className="footer-nav">
-              <h4>Company</h4>
-              <ul>
-                <li><a href="/about-us">About Us</a></li>
-                <li><a href="/services">Services</a></li>
-                <li><a href="/portfolio">Portfolio</a></li>
-                <li><a href="/contact-us">Contact Us</a></li>
-              </ul>
-            </nav>
-            <div className="footer-newsletter">
-              <h4>Newsletter</h4>
-              <p>Subscribe for our latest news and resources.</p>
-              <form className="newsletter-form" onSubmit={(e) => e.preventDefault()}>
-                <input type="email" placeholder="Email Address" required />
-                <button type="submit" aria-label="Subscribe">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                </button>
-              </form>
-              <div className="footer-socials">
-                <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-                <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
-                <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
-                <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></a>
-              </div>
-            </div>
-          </div>
-          <div className="footer-bottom">
-            <div>© 2026 We Brand Media. All rights reserved.</div>
-            <nav><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
-          </div>
-        </footer>
+        <Footer />
 
       </main>
 

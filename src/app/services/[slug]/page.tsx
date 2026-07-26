@@ -4,6 +4,13 @@ import React, { use, useEffect } from "react";
 import { notFound } from "next/navigation";
 import { getServiceBySlug } from "@/data/services";
 import SubPageLayout from "@/components/SubPageLayout";
+import WorkflowProcess from "@/components/WorkflowProcess";
+
+import imgOnboarding from "@/assets/workflow/step1_onboarding_1784997163019.png";
+import imgSrcriping from "@/assets/workflow/step2_strategy_1784997174263.png";
+import imgDesign from "@/assets/workflow/step3_design_1784997183957.png";
+import imgDevelopment from "@/assets/workflow/step4_development_1784997194952.png";
+import imgDelivery from "@/assets/workflow/step5_delivery_1784997206352.png";
 
 export default function ServiceDetailPage({
   params,
@@ -43,7 +50,7 @@ export default function ServiceDetailPage({
       </a>
 
       {/* MAIN HEADING */}
-      <h1 className="hero-main-title hover-title-wave" aria-label={service.title} style={{ marginTop: '2rem' }}>
+      <h1 className="hero-main-title hover-title-wave services-hero-title" aria-label={service.title}>
         <span className="hover-word">
           {firstHalf.split("").map((char, i) => (
             <span key={i} className="hover-char" style={{ "--char-i": i } as React.CSSProperties}>{char}</span>
@@ -112,6 +119,18 @@ export default function ServiceDetailPage({
             </div>
           </div>
         </section>
+
+        {/* WORKFLOW PROCESS */}
+        <WorkflowProcess 
+          hideTabs={true}
+          steps={[
+            { title: "Discovery", desc: `We dive deep to analyze your needs and create a tailored ${service.title} strategy.`, img: imgOnboarding },
+            { title: "Planning", desc: `Crafting the roadmap and blueprint specifically designed for your ${service.title} goals.`, img: imgSrcriping },
+            { title: "Execution", desc: `Our expert team begins the core work, bringing your ${service.title} project to life.`, img: imgDesign },
+            { title: "Refinement", desc: `We rigorously test and optimize the outcomes to ensure maximum impact and performance.`, img: imgDevelopment },
+            { title: "Delivery", desc: `Final review and launch! We deploy your new ${service.title} solutions to the market.`, img: imgDelivery }
+          ]} 
+        />
 
       </div>
 

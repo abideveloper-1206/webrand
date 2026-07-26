@@ -6,13 +6,12 @@ interface StatItem {
   number: number;
   suffix: string;
   label: string;
-  subLabel: string;
 }
 
 const stats: StatItem[] = [
-  { number: 120, suffix: "+", label: "Projects Completed", subLabel: "[ Nice! ]" },
-  { number: 16, suffix: "+", label: "Years of Experience", subLabel: "[ Holy Moly! ]" },
-  { number: 185, suffix: "%", label: "Growing Agency", subLabel: "[ Ho Ho! ]" }
+  { number: 50, suffix: "+", label: "Clients Served" },
+  { number: 50, suffix: "+", label: "Satisfied Clients" },
+  { number: 100, suffix: "+", label: "Projects" }
 ];
 
 const AnimatedCounter = ({ target, suffix }: { target: number, suffix: string }) => {
@@ -24,7 +23,7 @@ const AnimatedCounter = ({ target, suffix }: { target: number, suffix: string })
       (entries) => {
         if (entries[0].isIntersecting) {
           let start = 0;
-          const duration = 2000; // 2 seconds
+          const duration = 2000;
           const incrementTime = 30;
           const steps = duration / incrementTime;
           const increment = target / steps;
@@ -39,7 +38,6 @@ const AnimatedCounter = ({ target, suffix }: { target: number, suffix: string })
             }
           }, incrementTime);
 
-          // Disconnect after triggering once
           observer.disconnect();
         }
       },
@@ -59,41 +57,107 @@ const AnimatedCounter = ({ target, suffix }: { target: number, suffix: string })
 export default function AnimatedStats() {
   return (
     <section className="animated-stats-section">
+      <div className="stats-bg-overlay"></div>
       <div className="stats-container">
-        {/* Banner Image Background */}
-        <div className="stats-banner-container">
-          <img 
-            src="/images/agency_team_banner.png" 
-            alt="Agency Team Collaboration" 
-            className="stats-banner-img"
-          />
-          <div className="stats-banner-overlay"></div>
-        </div>
-
-        {/* Floating Stats Box */}
-        <div className="stats-floating-box">
-          <div className="stats-header">
-            <span className="stats-eyebrow">Fun Facts</span>
-            <h2>Numbers that Speak Volumes</h2>
-            <p>We are a team of passionate and crazy individuals dedicated to bringing your ideas to life. With a keen eye for aesthetics, attention to detail, & a deep understanding of design principles, we strive to deliver exceptional results that exceed your expectations!</p>
-          </div>
-          
-          <div className="stats-list">
-            {stats.map((stat, i) => (
-              <div className="stat-item" key={i}>
-                <div className="stat-value-container">
-                  <span className="stat-dot"></span>
-                  <AnimatedCounter target={stat.number} suffix={stat.suffix} />
-                </div>
-                <div className="stat-label-container">
-                  {/* <span className="stat-sublabel">{stat.subLabel}</span> */}
-                  <span className="stat-label">{stat.label}</span>
-                </div>
+        <div className="stats-list">
+          {stats.map((stat, i) => (
+            <div className="stat-item" key={i}>
+              <div className="stat-value-container">
+                <AnimatedCounter target={stat.number} suffix={stat.suffix} />
               </div>
-            ))}
-          </div>
+              <div className="stat-label-container">
+                <span className="stat-label">{stat.label}</span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
+
+      <style jsx>{`
+        .animated-stats-section {
+          position: relative;
+          width: 100%;
+          padding: 8rem 1rem;
+          background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1920');
+          background-size: cover;
+          background-position: center;
+          background-attachment: fixed;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .stats-bg-overlay {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.75);
+          z-index: 1;
+        }
+
+        .stats-container {
+          position: relative;
+          z-index: 2;
+          width: 100%;
+          max-width: 1200px;
+          margin: 0 auto;
+        }
+
+        .stats-list {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          width: 100%;
+          gap: 2rem;
+        }
+
+        .stat-item {
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items:center;
+          gap: 0.5rem;
+          border: none !important;
+        }
+
+        .stat-value-container {
+          font-size: 4.5rem;
+          font-weight: 300;
+          color: #ffb600; /* Gold/Yellow matching the reference */
+          line-height: 1;
+        }
+
+        .stat-label-container {
+          margin-top: 0.5rem;
+          border: none !important;
+          text-align : center;
+        }
+
+        .stat-label {
+          font-size: 1.35rem;
+          color: #ffffff;
+          text-align:center;
+          font-weight: 400;
+          letter-spacing: 0.02em;
+        }
+
+        @media (max-width: 768px) {
+          .animated-stats-section {
+            padding: 4rem 1rem;
+          }
+          .stats-list {
+            grid-template-columns: 1fr;
+            gap: 4rem;
+          }
+          .stat-value-container {
+            font-size: 3.5rem;
+          }
+          .stat-label {
+            font-size: 1.1rem;
+          }
+        }
+      `}</style>
     </section>
   );
 }

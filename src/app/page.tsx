@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Lenis from "lenis";
 import AnimatedStats from "@/components/AnimatedStats";
 import WorkflowProcess from "@/components/WorkflowProcess";
@@ -28,7 +28,35 @@ const waveIcons = [
 ];
 
 export default function Page() {
+  const [headerLinks, setHeaderLinks] = useState([
+    { label: "About Us", url: "/about-us" },
+    { label: "Services", url: "/services" },
+    { label: "Portfolio", url: "/portfolio" },
+    { label: "Reviews", url: "/#testimonials" },
+  ]);
+
+  const [logoUrl, setLogoUrl] = useState<string | null>(null);
+  const [logoFetched, setLogoFetched] = useState(false);
+
   useEffect(() => {
+    // Fetch Header from CMS
+    fetch(`${process.env.NEXT_PUBLIC_CMS_URL || 'http://localhost:3005'}/api/globals/header`)
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.navItems && data.navItems.length > 0) {
+          setHeaderLinks(data.navItems);
+        }
+        if (data && data.logo) {
+          // Prefer S3 direct URL if available (AWS storage enabled), else use CMS proxy
+          const resolvedLogoUrl = data.logo.s3Url || (data.logo.url ? `${process.env.NEXT_PUBLIC_CMS_URL || 'http://localhost:3005'}${data.logo.url}` : null);
+          if (resolvedLogoUrl) setLogoUrl(resolvedLogoUrl);
+        }
+        setLogoFetched(true); // fetch done — now show logo or fallback, no flash
+      })
+      .catch(() => {
+        setLogoFetched(true); // even on error, show fallback
+      });
+
     // Basic setup variables
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -847,13 +875,21 @@ export default function Page() {
       {/* CUSTOM BLUE DOT CURSOR */}
       <div className="custom-cursor" id="custom-cursor"></div>
 
-      {/* LOADER */}
+      {/* LOADER - blank until fetch resolves (~200ms), then shows logo or "We Brand" fallback */}
       <div id="loader">
         <div className="loader-mark">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-            <circle cx="12" cy="12" r="9" /><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4" /><path d="M19.2 5.6a9 9 0 0 1 0 12.8" />
-          </svg>
-          <span>We Brand</span>
+          {logoFetched && (
+            logoUrl ? (
+              <img src={logoUrl} alt="We Brand" style={{ maxHeight: '48px', maxWidth: '160px', objectFit: 'contain' }} />
+            ) : (
+              <>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                  <circle cx="12" cy="12" r="9" /><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4" /><path d="M19.2 5.6a9 9 0 0 1 0 12.8" />
+                </svg>
+                <span>We Brand</span>
+              </>
+            )
+          )}
         </div>
         <div className="loader-track"><div className="loader-fill"></div></div>
       </div>
@@ -865,7 +901,7 @@ export default function Page() {
             <div className="hero-plate-overlay"></div>
 
             {/* HEADER */}
-            <Header />
+            <Header logoUrl={logoUrl} />
 
             {/* FLOATING & ANIMATING IMAGES (3 SETS + 2 BLURRED) */}
             <div className="hero-floating-images">
@@ -1285,16 +1321,21 @@ export default function Page() {
           <div className="menu-inner">
             <div className="menu-top">
               <div className="brand-mark">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="9" /><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4" /><path d="M19.2 5.6a9 9 0 0 1 0 12.8" /></svg>
-                <span>We Brand</span>
+                {logoUrl ? (
+                  <img src={logoUrl} alt="We Brand" style={{ maxHeight: '40px', objectFit: 'contain' }} />
+                ) : (
+                  <>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="9" /><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4" /><path d="M19.2 5.6a9 9 0 0 1 0 12.8" /></svg>
+                    <span>We Brand</span>
+                  </>
+                )}
               </div>
               <button className="icon-close" data-close-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
             </div>
             <nav className="menu-nav" id="menu-nav">
-              <a href="/about-us">About Us</a>
-              <a href="/services">Services</a>
-              <a href="/portfolio">Portfolio</a>
-              <a href="#testimonials">Reviews</a>
+              {headerLinks.map((link, i) => (
+                <a key={i} href={link.url}>{link.label}</a>
+              ))}
             </nav>
             <div className="menu-bottom">
               <button className="pill-btn light" id="menu-book-btn">Let's Talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>

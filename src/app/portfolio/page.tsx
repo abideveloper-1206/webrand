@@ -8,9 +8,25 @@ import Footer from "@/components/Footer";
 
 export default function PortfolioPage() {
   const [activeCategory, setActiveCategory] = useState("All");
+  const [headerLinks, setHeaderLinks] = useState([
+    { label: "About Us", url: "/about-us" },
+    { label: "Services", url: "/services" },
+    { label: "Portfolio", url: "/portfolio" },
+    { label: "Reviews", url: "/#testimonials" },
+  ]);
   const [zoomScale, setZoomScale] = useState(0.5);
 
   useEffect(() => {
+    // Fetch Header from CMS
+    fetch(`${process.env.NEXT_PUBLIC_CMS_URL || 'http://localhost:3005'}/api/globals/header`)
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.navItems && data.navItems.length > 0) {
+          setHeaderLinks(data.navItems);
+        }
+      })
+      .catch(console.error);
+
     const lenis = new Lenis({ smoothWheel: true });
 
     function raf(t: number) {
@@ -150,11 +166,9 @@ export default function PortfolioPage() {
               </button>
             </div>
             <nav className="menu-nav" id="menu-nav">
-              <a href="/">Home</a>
-              <a href="/about-us">About Us</a>
-              <a href="/services">Services</a>
-              <a href="/portfolio" className="active">Portfolio</a>
-              <a href="/contact-us">Contact Us</a>
+              {headerLinks.map((link, i) => (
+                <a key={i} href={link.url}>{link.label}</a>
+              ))}
             </nav>
             <div className="menu-bottom">
               <a href="/contact-us" className="pill-btn light">
